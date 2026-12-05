@@ -1,0 +1,263 @@
+/* ============================================================
+   Landing Page styles.
+   All custom properties are defined in theme.css.
+   ============================================================ */
+
+/* ── Entrance animation (editor empty state) ─────────────────
+   Logo fades/slides up first (0.2s), then the actions after it finishes
+   (0.2s delay + 0.2s) — 0.4s total. */
+@keyframes landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.landing-logo-enter {
+  animation: landing-fade-up 0.2s ease-out both;
+}
+.landing-actions-enter {
+  animation: landing-fade-up 0.2s ease-out 0.2s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-logo-enter,
+  .landing-actions-enter {
+    animation: none;
+  }
+}
+
+/* ── Hero text ───────────────────────────────────────────── */
+.landing-title {
+  margin: 1.75rem 0 1.5rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--c-text);
+}
+
+.landing-subtitle {
+  margin: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  max-width: 28rem;
+  color: var(--c-text-muted);
+}
+
+/* ── Document stack ──────────────────────────────────────── */
+.landing-stack {
+  position: relative;
+  z-index: 1;
+  width: var(--landing-stack-w);
+  min-width: var(--landing-stack-w);
+  height: var(--landing-stack-h);
+  min-height: var(--landing-stack-h);
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Sheets — static white, never change with theme */
+.landing-sheet {
+  position: absolute;
+  border-radius: 12px;
+  background-color: #ffffff;
+  cursor: default;
+}
+
+.landing-sheet--back {
+  width: 128px;
+  height: 160px;
+  transform-origin: bottom center;
+  border: 1px solid var(--c-illustration-line);
+  box-shadow: var(--landing-doc-shadow-back-idle);
+}
+
+.landing-sheet--left {
+  left: 8px;
+  top: 12px;
+  transform: rotate(-8deg);
+}
+
+.landing-sheet--right {
+  right: 8px;
+  top: 12px;
+  transform: rotate(8deg);
+}
+
+.landing-sheet--front {
+  left: 50%;
+  top: 0;
+  z-index: 10;
+  width: 144px;
+  height: 176px;
+  margin-left: -72px;
+  overflow: hidden;
+  box-shadow: var(--landing-doc-shadow-front-idle);
+}
+
+.landing-sheet-header {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 12px 12px 0 0;
+  background: var(--landing-hero-gradient);
+}
+
+.landing-sheet-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+}
+
+.landing-sheet-body {
+  padding: 10px 12px;
+}
+
+.landing-sheet-side-body {
+  padding: 12px;
+}
+
+/* Bars — static light colours, never change with theme */
+.landing-bar {
+  border-radius: 9999px;
+  background-color: var(--c-illustration-line);
+}
+.landing-bar--strong {
+  background-color: var(--c-illustration-line-strong);
+}
+
+/* ── DocWize home ────────────────────────────────────────── */
+.landing-page {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  background: var(--c-brand-cream);
+  color: var(--c-text);
+  font-family: "Noto Sans", sans-serif;
+}
+
+.landing-page--dragging {
+  outline: 2px dashed var(--c-brand-brass);
+  outline-offset: -0.75rem;
+}
+
+.landing-page-inner {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+.landing-page .landing-subtitle {
+  margin: 0;
+  max-width: 28rem;
+}
+
+.landing-open-row {
+  display: flex;
+  justify-content: center;
+}
+
+.landing-jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(36rem, 100%);
+}
+
+@media (max-width: 36rem) {
+  .landing-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.landing-job {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 5.5rem;
+  padding: 0.85rem 0.6rem;
+  border: 1px solid var(--c-brand-brass);
+  border-radius: 6px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.landing-job:hover {
+  border-color: var(--c-brand);
+  color: var(--c-brand-ink, var(--c-brand-hover));
+}
+
+.landing-job:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
+
+.landing-recent {
+  width: min(36rem, 100%);
+  margin-top: 0.25rem;
+}
+
+.landing-recent-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.landing-recent-hint {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+}
+
+.landing-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.landing-recent-item {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 6px;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.landing-recent-item:hover {
+  border-color: var(--c-brand-brass);
+}
+
+.landing-recent-item:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
